@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title id="tabTitle">SYSTEM BREACH</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#000;font-family:'Orbitron',monospace;color:#f00}
+  #bgVid{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  #overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:-1}
+  #wrapper{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+  #glitch{font-size:2.2rem;letter-spacing:.2em;text-shadow:0 0 10px #f00;animation:glitchAnim 1.5s infinite}
+  @keyframes glitchAnim{
+    0%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}100%{transform:translate(0)}
+  }
+  input,button{margin:1rem;padding:.75em 1.5em;border:none;border-radius:4px;font-size:1.1em}
+  input{background:#111;color:#f00;border:1px solid #f00}
+  button{background:#f00;color:#000;font-weight:bold;cursor:pointer;transition:.3s}
+  button:hover{transform:scale(1.05)}
+  #msg{margin-top:1rem;font-size:1.2em;height:1.5em}
+  .shake{animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+</style>
+</head>
+<body>
+  <!-- Video background bebas royalti -->
+  <video id="bgVid" autoplay muted loop>
+    <source src="https://dm0qx8t0i9gc9.cloudfront.net/watermarks/video/BbF5mUB/scary-red-flashing-lights-background_41r7bws__7a6c7c9e.mp4" type="video/mp4">
+  </video>
+  <div id="overlay"></div>
+
+  <!-- Audio horor -->
+  <audio id="bgAudio" autoplay loop>
+    <source src="https://www.soundjay.com/misc/sounds/heartbeat-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="wrapper">
+    <div id="glitch">SYSTEM BREACH</div>
+    <p>Enter unlock code:</p>
+    <input id="pwd" type="password" placeholder="Code" maxlength="10">
+    <button onclick="cek()">UNLOCK</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    // Judul tab berkedip
+    const titles=["SYSTEM BREACH","INTRUDER DETECTED","ACCESS BLOCKED","DECRYPT NOW"];
+    setInterval(()=>document.title=titles[Math.floor(Math.random()*titles.length)],400);
+
+    // Glitch warna random
+    setInterval(()=>{
+      const r=Math.floor(Math.random()*256);
+      document.getElementById('glitch').style.color=`rgb(${r},0,0)`;
+    },200);
+
+    // Cek kode
+    function cek(){
+      const msg=document.getElementById('msg');
+      if(document.getElementById('pwd').value==='samwer1231'){
+        msg.style.color='#0f0';
+        msg.textContent='Access granted. Welcome back.';
+        document.getElementById('bgVid').pause();
+        document.getElementById('bgAudio').pause();
+        document.body.innerHTML='<h1 style="color:#0f0;margin-top:40vh">Simulation ended.</h1>';
+      }else{
+        msg.style.color='#f00';
+        msg.textContent='WRONG CODE!';
+        document.getElementById('pwd').classList.add('shake');
+        setTimeout(()=>document.getElementById('pwd').classList.remove('shake'),300);
+      }
+    }
+  </script>
+</body>
+</html>
